@@ -66,15 +66,7 @@ const RelatorioFechamento = () => {
   };
   const isSaida = (item) => String(item?.tipo || '').trim().toLowerCase() === 'saida';
   const formatValorAbertoItem = (item) => (isSaida(item) ? '' : formatValorAberto(valorAbertoRelatorio(item)));
-  const valorPagar = (item) => {
-    const status = getLancamentoStatus(item, todayStr);
-    const valor = Number(item?.valor) || 0;
-    const valorAberto = Number.isFinite(item?.valor_aberto) ? Number(item?.valor_aberto) : valor;
-    if (status === STATUS.ATRASADO) {
-      return valorAberto;
-    }
-    return valor;
-  };
+  const valorPagar = (item) => Number(item?.valor) || 0;
 
   const formatDate = (value) => {
     if (!value) return '-';
